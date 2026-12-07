@@ -139,7 +139,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: TextStyle(
                     color: Colors.white, fontSize: tall ? 36 : 28, fontWeight: FontWeight.w700)),
             const SizedBox(height: 6),
-            Text('On-device face recognition with liveness detection',
+            Text(
+                Services.isPro
+                    ? 'On-device face recognition, liveness detection and face attributes'
+                    : 'On-device face recognition with liveness detection',
                 style: TextStyle(color: AppColors.brandAccent, fontSize: tall ? 16 : 14, height: 1.4)),
           ]),
         ),

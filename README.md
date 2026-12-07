@@ -110,6 +110,11 @@ flutter run
   samples need their own. The included iOS sample licenses cover the identifiers below with any
   suffix.
 
+To build from Xcode instead of `flutter run`, first run `flutter build ios --config-only` in
+the app's folder, and again after each `flutter pub get`. It sets up Flutter's generated Swift
+package for iOS 16, which the SDK needs; without it, Xcode reports that the package product
+"requires minimum platform version 16.0".
+
 | App folder | Edition | Android application ID | iOS bundle identifier |
 | --- | --- | --- | --- |
 | `quickstart` | Face SDK | `ai.qazsmartvision.quickstart` | `ai.qazsmartvision.quickstart` + your suffix |

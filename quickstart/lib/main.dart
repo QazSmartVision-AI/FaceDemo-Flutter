@@ -76,11 +76,12 @@ class _HomeScreenState extends State<HomeScreen> {
         const Text('Shows the Face SDK calls step by step. Each screen lists every call it '
             'makes and what the SDK returned.'),
         const SizedBox(height: 12),
-        const CodeBlock('qsv   = await QsvFace.create(license)\n'
+        CodeBlock('qsv   = await QsvFace.create(license)\n'
             'image = await FaceImage.fromFile(path)\n'
             'faces = await qsv.detect(image)\n'
             'live  = await qsv.checkLiveness(image, face)\n'
             't     = await qsv.extractTemplate(image, face)\n'
+            '${pro ? 'attrs = await qsv.analyzeAttributes(image, face)\n' : ''}'
             'score = FaceTemplate.verify(t1, t2)'),
         const SizedBox(height: 16),
         Card(
