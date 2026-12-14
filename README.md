@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/qazsmartvision-logo-navy.png" alt="QazSmartVision.ai" width="480">
+<img src="https://github.com/user-attachments/assets/68c41b0f-2298-420b-b847-31165faaa502" alt="QazSmartVision.ai" width="480">
 
 # Face SDK — Flutter samples
 
