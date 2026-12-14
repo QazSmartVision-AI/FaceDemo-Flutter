@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/QazSmartVision-AI/FaceDemo-Android/3873f947be69381008c5ede9001c272928a2fc51/docs/qazsmartvision-logo.png" alt="QazSmartVision.ai" width="360">
+<img src="docs/qazsmartvision-logo-navy.png" alt="QazSmartVision.ai" width="480">
 
 # Face SDK — Flutter samples
 
@@ -208,7 +208,6 @@ development licenses, so they run as soon as you build them.
 > identifier, the platforms, and the edition you need (Face SDK or Face SDK Pro).
 >
 > - Email: [info@qazsmartvision.com](mailto:info@qazsmartvision.com)
-> - WhatsApp: [+1 (840) 213-0884](https://wa.me/18402130884)
 
 The license is checked on the device, without a network call. If the check fails,
 `QsvFace.create` throws a `FaceException`, and its `code` tells you why:
