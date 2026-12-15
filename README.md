@@ -200,14 +200,33 @@ await image.dispose();                                  // images live on the na
 
 The SDK needs a license to run. Pass it to `QsvFace.create` as a string that starts with
 `QSVL1.`. Each license covers one SDK edition (Face SDK or Face SDK Pro), one platform, and
-your app's application ID (Android) or bundle identifier (iOS). The sample apps include
-development licenses, so they run as soon as you build them.
+one or more application IDs (Android) or bundle identifiers (iOS). The sample apps include
+development licenses, so they run as soon as you build them, but those licenses don't unlock
+your own app.
 
-> [!IMPORTANT]
-> **To get a license for your app, contact us.** Include your app's application ID or bundle
-> identifier, the platforms, and the edition you need (Face SDK or Face SDK Pro).
->
-> - Email: [info@qazsmartvision.com](mailto:info@qazsmartvision.com)
+### Get a license
+
+Licenses are per platform. If you ship on both Android and iOS, get one license for each.
+
+**Free 30-day trial (self-service).** Sign up at [lic.qazsmartvision.com](https://lic.qazsmartvision.com/)
+with your company name and work email. The sign-in code arrives by email. Then:
+
+1. Choose **Face SDK** or **Face SDK Pro**, and **Android** or **iOS**.
+2. Enter your application ID or bundle identifier, for example `com.yourcompany.yourapp`. You
+   can enter several, one per line or separated by commas, or a prefix ending in `.*` to cover
+   every ID under it.
+3. Click **Generate trial license**. The key appears in a dialog. Copy it, and it stays under
+   **License history**. Download the `.txt` file if you prefer.
+
+Android application IDs use only letters, digits and underscores, and each part starts with a
+letter, so a hyphen is rejected. iOS bundle identifiers use letters, digits, hyphens and dots,
+and must not contain underscores. Use the identifiers from your project's Android
+`applicationId` and iOS bundle identifier.
+
+**Perpetual license (paid).** For a license with no expiry date, or for longer terms, email
+[info@qazsmartvision.com](mailto:info@qazsmartvision.com) with your company, the platforms and
+edition you need, and your application IDs or bundle identifiers. Our team issues the license
+after payment, and it appears in your License history.
 
 The license is checked on the device, without a network call. If the check fails,
 `QsvFace.create` throws a `FaceException`, and its `code` tells you why:
@@ -222,4 +241,6 @@ The license is checked on the device, without a network call. If the check fails
 
 Each app reads its license from `lib/licenses.dart`, by platform and by its application ID or
 bundle identifier. The included development licenses expire on December 31, 2027. To use your
-own license, replace it there.
+own license, replace it there, under the platform and identifier of your app. Your license keys
+are private to your company, so keep your copy of `lib/licenses.dart` out of public source
+control.
