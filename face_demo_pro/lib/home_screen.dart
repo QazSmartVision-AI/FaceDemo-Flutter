@@ -8,6 +8,7 @@ import 'enrolled_screen.dart';
 import 'identify_screen.dart';
 import 'live_identify_screen.dart';
 import 'photo_input.dart';
+import 'quickstart_screen.dart';
 import 'services.dart';
 import 'ui.dart';
 
@@ -119,7 +120,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       body: ListView(padding: EdgeInsets.zero, children: [
         Container(
-          padding: EdgeInsets.fromLTRB(24, top + (tall ? 28 : 20), 24, 28),
+          padding: EdgeInsets.fromLTRB(24, top + (tall ? 14 : 12), 24, tall ? 18 : 16),
           decoration: const BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topLeft,
@@ -131,10 +132,10 @@ class _HomeScreenState extends State<HomeScreen> {
             const Row(children: [
               BrandLogo(size: 40),
               SizedBox(width: 12),
-              Text('QazSmartVision.ai',
+              Text('QazSmartVision.AI',
                   style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700)),
             ]),
-            SizedBox(height: tall ? 28 : 20),
+            const SizedBox(height: 12),
             Text(Services.isPro ? 'Face Demo Pro' : 'Face Demo',
                 style: TextStyle(
                     color: Colors.white, fontSize: tall ? 36 : 28, fontWeight: FontWeight.w700)),
@@ -147,7 +148,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ]),
         ),
         Padding(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(tall ? 20 : 16),
           child: Column(children: [
             _HomeCard(
               icon: Icons.person_add_alt_1_outlined,
@@ -166,6 +167,12 @@ class _HomeScreenState extends State<HomeScreen> {
               title: 'Enrolled faces',
               subtitle: '$_enrolled ${_enrolled == 1 ? 'person' : 'people'}',
               onTap: () => _open(const EnrolledScreen()),
+            ),
+            _HomeCard(
+              icon: Icons.menu_book_outlined,
+              title: 'Quickstart',
+              subtitle: 'Add the SDK, read a first result',
+              onTap: () => _open(const QuickstartScreen()),
             ),
             _HomeCard(
               icon: active ? Icons.verified_user_outlined : Icons.error_outline,
@@ -206,24 +213,26 @@ class _HomeCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final tall = MediaQuery.sizeOf(context).height >= 720;
+    final iconSize = tall ? 52.0 : 48.0;
     return Card(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: EdgeInsets.only(bottom: tall ? 10 : 8),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: EdgeInsets.all(tall ? 16 : 14),
           child: Row(children: [
             Container(
-              width: 48,
-              height: 48,
+              width: iconSize,
+              height: iconSize,
               decoration: BoxDecoration(
                 color: (iconColor ?? scheme.primary).withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Icon(icon, color: iconColor ?? scheme.primary),
             ),
-            const SizedBox(width: 16),
+            SizedBox(width: tall ? 16 : 14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(title, style: Theme.of(context).textTheme.titleMedium),

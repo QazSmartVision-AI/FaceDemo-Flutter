@@ -3,7 +3,7 @@ import 'face_sdk.dart';
 
 import 'config.dart';
 
-/// Brand and status colors (from the QazSmartVision.ai logo: navy to sky blue).
+/// Brand and status colors (from the QazSmartVision.AI logo: navy to sky blue).
 class AppColors {
   static const brandPrimary = Color(0xFF0A2A5C);
   static const brandBright = Color(0xFF2F74E0);

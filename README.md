@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://github.com/user-attachments/assets/68c41b0f-2298-420b-b847-31165faaa502" alt="QazSmartVision.ai" width="480">
+<img src="https://github.com/user-attachments/assets/68c41b0f-2298-420b-b847-31165faaa502" alt="QazSmartVision.AI" width="480">
 
 # Face SDK — Flutter samples
 
@@ -12,37 +12,19 @@
 ![iOS 16+](https://img.shields.io/badge/iOS-16%2B-000000?logo=apple&logoColor=white)
 ![On-device](https://img.shields.io/badge/runs-100%25%20on--device-success)
 
-[SDK highlights](#sdk-highlights) · [Sample apps](#sample-apps) · [SDK editions](#sdk-editions) · [Build and run](#build-and-run) · [Using the SDK](#using-the-sdk-in-your-app) · [Licenses](#licenses)
+[Sample apps](#sample-apps) · [SDK editions](#sdk-editions) · [Build and run](#build-and-run) · [Using the SDK](#using-the-sdk-in-your-app) · [Licenses](#licenses)
 
 </div>
-
-## SDK highlights
-
-- 🎯 **High accuracy.** Dedicated models for detection, landmarks, liveness and recognition.
-  Passive liveness works from a single image, so users don't have to blink or turn their head,
-  and it catches screen attacks, such as a face shown on an **iPhone screen**.
-- ⚡ **Fast.** Models load once, in a few hundred milliseconds. After that, each call runs in
-  real time on the phone, fast enough for the live camera.
-- 📦 **Small footprint.** All of Face SDK's models together are less than **30 MB**. Face SDK Pro
-  adds the face attribute models.
-- 🔒 **Private and offline.** Images and face templates never leave the device. There's no
-  server to run and no network connection to depend on.
-- 🧩 **One Dart API for both platforms.** The `qsvface` and `qsvface_pro` plugins wrap
-  the native SDK (AAR on Android, XCFramework on iOS). Templates made on one platform match
-  templates made on the other.
 
 ## Sample apps
 
 This repository contains two Flutter plugins, one per SDK edition, each with the prebuilt SDK
-inside it, and four sample apps: Quickstart and Face Demo, each in a **Basic** and a **Pro**
-version.
+inside it, and the Face Demo sample app, in a **Basic** and a **Pro** version.
 
 ```text
 FaceDemo-Flutter/
 ├── qsvface/                 Face SDK plugin: Dart API, Android AAR, iOS XCFramework
 ├── qsvface_pro/             Face SDK Pro plugin: the same Dart API, plus face attributes
-├── quickstart/              Quickstart (uses qsvface)
-├── quickstart_pro/          Quickstart Pro (uses qsvface_pro)
 ├── face_demo/               Face Demo (uses qsvface)
 └── face_demo_pro/           Face Demo Pro (uses qsvface_pro)
 ```
@@ -50,8 +32,6 @@ FaceDemo-Flutter/
 Both plugins have the same Dart API, so a Basic app and its Pro version share the same code.
 Only `lib/face_sdk.dart`, which exports the plugin, differs.
 
-- **Quickstart:** walks through the SDK calls for 1:1 verification and 1:N identification.
-  Every screen lists each call and its result. **Start here to learn the API.**
 - **Face Demo:** a product-style app. Enroll faces from the camera or the gallery, identify from
   a photo or the live camera, and browse or delete enrolled faces.
   **Use it to try the SDK the way an end user would.**
@@ -62,8 +42,8 @@ the match score, liveness and sharpness. **Real-time** keeps identifying every f
 frame is identified on its own, so a person is recognized from the first frame that matches.
 Every screen shows the face's liveness and sharpness.
 
-The Pro apps also show face attributes: for each photo in the Quickstart, and on the enroll,
-identify and live camera screens in Face Demo.
+The Pro app also shows face attributes on the enroll, identify and live camera screens in Face
+Demo.
 
 ## SDK editions
 
@@ -74,7 +54,7 @@ identify and live camera screens in Face Demo.
 | Passive liveness (anti-spoofing) score | ✓ | ✓ |
 | Face templates and 1:1 verification | ✓ | ✓ |
 | Face attributes: head pose (yaw, pitch, roll), estimated age, gender, mask, glasses, eye state, facial expression | — | ✓ |
-| Sample apps | `quickstart`, `face_demo` | `quickstart_pro`, `face_demo_pro` |
+| Sample app | `face_demo` | `face_demo_pro` |
 
 There is no separate call for 1:N identification. Compare a template with each stored
 template using `FaceTemplate.verify`, then keep the highest scores. Both sample apps show how.
@@ -82,20 +62,19 @@ template using `FaceTemplate.verify`, then keep the highest scores. Both sample 
 ## Requirements
 
 - Flutter 3.50 or later
-- Android: a device with Android 7.0 (API 24) or later, ARM (`arm64-v8a` or `armeabi-v7a`)
+- Android: Android 7.0 (API 24) or later, on ARM devices and on x86 and x86_64 emulators
 - iOS: Xcode 15 or later and an iPhone or iPad with iOS 16 or later
 
 > [!NOTE]
-> The SDK is built for ARM devices only, so the samples don't run in the Android emulator
-> (x86) or the iOS Simulator. If you need those builds, [contact us](#licenses) and we can
-> provide them.
+> The iOS SDK is built for devices only, so the iOS samples don't run in the iOS Simulator.
+> If you need a Simulator build, [contact us](#licenses) and we can provide it.
 
 ## Build and run
 
 Open an app's folder and run it:
 
 ```sh
-cd face_demo_pro                # or quickstart, quickstart_pro, face_demo
+cd face_demo_pro                # or face_demo
 flutter run
 ```
 
@@ -117,8 +96,6 @@ package for iOS 16, which the SDK needs; without it, Xcode reports that the pack
 
 | App folder | Edition | Android application ID | iOS bundle identifier |
 | --- | --- | --- | --- |
-| `quickstart` | Face SDK | `ai.qazsmartvision.quickstart` | `ai.qazsmartvision.quickstart` + your suffix |
-| `quickstart_pro` | Face SDK Pro | `ai.qazsmartvision.quickstart.pro` | `ai.qazsmartvision.quickstart.pro` + your suffix |
 | `face_demo` | Face SDK | `ai.qazsmartvision.facedemo` | `ai.qazsmartvision.facedemo` + your suffix |
 | `face_demo_pro` | Face SDK Pro | `ai.qazsmartvision.facedemo.pro` | `ai.qazsmartvision.facedemo.pro` + your suffix |
 
@@ -177,7 +154,7 @@ await image.dispose();                                  // images live on the na
   the rotation and mirroring that make the frame upright and unmirrored (see
   `face_demo/lib/camera_frames.dart`). Call `dispose()` when you're done with an image.
 - **Scores.** The SDK returns scores, and your app chooses the thresholds. The samples use 0.5
-  for liveness and 0.80 for a match (`sdk.dart` in the Quickstart, `config.dart` in Face Demo).
+  for liveness and 0.80 for a match (`config.dart` in Face Demo).
 - **Sharpness.** `Face.sharpness` is 0 to 100, higher is sharper. It measures blur only, not
   pose, lighting or occlusion.
 - **Storing templates.** Save `template.bytes` and load it with `FaceTemplate.fromBytes`. Face
@@ -224,12 +201,10 @@ and must not contain underscores. Use the identifiers from your project's Androi
 `applicationId` and iOS bundle identifier.
 
 **Perpetual license (paid).** For a license with no expiry date, or for longer terms, email
-[info@qazsmartvision.com](mailto:info@qazsmartvision.com) with your company, the platforms and
-edition you need, and your application IDs or bundle identifiers. Our team issues the license
-after payment, and it appears in your License history.
+[info@qazsmartvision.com](mailto:info@qazsmartvision.com) with your company, the platforms you need,
+and your application IDs. Our team issues the license after payment.
 
-The license is checked on the device, without a network call. If the check fails,
-`QsvFace.create` throws a `FaceException`, and its `code` tells you why:
+If the license check fails, `QsvFace.create` throws a `FaceException`, and its `code` tells you why:
 
 | `FaceException.code` | Cause |
 | --- | --- |
@@ -237,10 +212,6 @@ The license is checked on the device, without a network call. If the check fails
 | `licenseAppMismatch` | The license doesn't cover this app's application ID or bundle identifier. |
 | `licenseExpired` | The license has expired. |
 
-### Licenses in the samples
+## Support
 
-Each app reads its license from `lib/licenses.dart`, by platform and by its application ID or
-bundle identifier. The included development licenses expire on December 31, 2027. To use your
-own license, replace it there, under the platform and identifier of your app. Your license keys
-are private to your company, so keep your copy of `lib/licenses.dart` out of public source
-control.
+Questions about the SDK, licenses or the samples: [info@qazsmartvision.com](mailto:info@qazsmartvision.com).
