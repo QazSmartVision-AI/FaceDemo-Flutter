@@ -30,11 +30,10 @@ FaceDemo-Flutter/
 ```
 
 Both plugins have the same Dart API, so a Basic app and its Pro version share the same code.
-Only `lib/face_sdk.dart`, which exports the plugin, differs.
+The only differences are `lib/face_sdk.dart`, which exports the plugin, and the Quickstart's attribute step.
 
-- **Face Demo:** a product-style app. Enroll faces from the camera or the gallery, identify from
-  a photo or the live camera, and browse or delete enrolled faces.
-  **Use it to try the SDK the way an end user would.**
+**Face Demo:** enroll faces from the camera or the gallery, identify from a photo or the live
+camera, and browse or delete enrolled faces.
 
 The Face Demo live camera has two modes. **Stop on match** (the default) stops as soon as a
 live, enrolled person is recognized and shows the camera face next to the enrolled photo, with
@@ -57,17 +56,13 @@ Demo.
 | Sample app | `face_demo` | `face_demo_pro` |
 
 There is no separate call for 1:N identification. Compare a template with each stored
-template using `FaceTemplate.verify`, then keep the highest scores. Both sample apps show how.
+template using `FaceTemplate.verify`, then keep the highest scores. Face Demo shows how.
 
 ## Requirements
 
 - Flutter 3.50 or later
 - Android: Android 7.0 (API 24) or later, on ARM devices and on x86 and x86_64 emulators
-- iOS: Xcode 15 or later and an iPhone or iPad with iOS 16 or later
-
-> [!NOTE]
-> The iOS SDK is built for devices only, so the iOS samples don't run in the iOS Simulator.
-> If you need a Simulator build, [contact us](#licenses) and we can provide it.
+- iOS: Xcode 15 or later, and an iPhone or iPad with iOS 16 or later, or the iOS Simulator on an Apple silicon Mac
 
 ## Build and run
 
@@ -158,8 +153,7 @@ await image.dispose();                                  // images live on the na
 - **Sharpness.** `Face.sharpness` is 0 to 100, higher is sharper. It measures blur only, not
   pose, lighting or occlusion.
 - **Storing templates.** Save `template.bytes` and load it with `FaceTemplate.fromBytes`. Face
-  Demo stores enrolled faces this way in `face_store.dart`. The format is the same as the
-  native Android and iOS SDKs.
+  Demo stores enrolled faces this way in `face_store.dart`.
 
 ### Face attributes (Pro only)
 
