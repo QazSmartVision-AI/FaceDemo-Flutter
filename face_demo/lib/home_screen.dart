@@ -65,9 +65,15 @@ class _HomeScreenState extends State<HomeScreen> {
             child: Text(identify ? 'Identify face' : 'Enroll face',
                 style: Theme.of(context).textTheme.titleMedium),
           ),
+          if (identify)
+            ListTile(
+              leading: const Icon(Icons.videocam_outlined),
+              title: const Text('Live camera'),
+              onTap: () => Navigator.pop(context, 2),
+            ),
           ListTile(
-            leading: Icon(identify ? Icons.videocam_outlined : Icons.photo_camera_outlined),
-            title: Text(identify ? 'Live camera' : 'Take a photo'),
+            leading: const Icon(Icons.photo_camera_outlined),
+            title: const Text('Take a photo'),
             onTap: () => Navigator.pop(context, 0),
           ),
           ListTile(
@@ -80,7 +86,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
     if (choice == null || !mounted) return;
-    if (choice == 0 && identify) return _open(const LiveIdentifyScreen());
+    if (choice == 2) return _open(const LiveIdentifyScreen());
     PhotoInput? input;
     if (choice == 0) {
       input = await Navigator.push<PhotoInput>(

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'batch.dart';
 import 'config.dart';
 import 'face_analysis.dart';
 import 'face_store.dart';
@@ -27,6 +28,7 @@ class _EnrollScreenState extends State<EnrollScreen> {
   List<String> _names = [];
   bool _saving = false;
   String? _nameError;
+  List<EnrollOutcome>? _batch;
 
   @override
   void initState() {
@@ -46,21 +48,30 @@ class _EnrollScreenState extends State<EnrollScreen> {
     try {
       final qsv = await Services.sdk();
       final image = await widget.input.open();
-      final FaceAnalysis result;
+      FaceAnalysis? result;
+      List<EnrollOutcome>? batch;
       try {
-        result = await FaceAnalysis.run(qsv, image, mirrorCrop: widget.input.mirrored);
+        if ((await qsv.detect(image)).length > 1) {
+          batch = await batchEnroll(image, mirror: widget.input.mirrored);
+        } else {
+          result = await FaceAnalysis.run(qsv, image, mirrorCrop: widget.input.mirrored);
+        }
       } finally {
         await image.dispose();
       }
       final store = await Services.store();
       if (!mounted) return;
+      if (batch != null) {
+        setState(() => _batch = batch);
+        return;
+      }
+      if (result == null) return;
       switch (result.status) {
         case AnalysisStatus.noFace:
           setState(() => _error = 'No face was found in this photo.');
           return;
         case AnalysisStatus.multipleFaces:
-          setState(() => _error =
-              '${result.faceCount} faces were found. Use a photo with exactly one face.');
+          setState(() => _error = 'More faces were found than expected.');
           return;
         case AnalysisStatus.ok:
           break;
@@ -115,7 +126,9 @@ class _EnrollScreenState extends State<EnrollScreen> {
     final analysis = _analysis;
     return Scaffold(
       appBar: AppBar(title: const Text('Enroll face')),
-      body: _error != null
+      body: _batch != null
+          ? BatchEnrollResults(outcomes: _batch!, onDone: () => Navigator.pop(context, true))
+          : _error != null
           ? ErrorView(_error!)
           : analysis == null
               ? const _Progress()
